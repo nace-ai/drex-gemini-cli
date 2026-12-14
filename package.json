@@ -1,0 +1,11 @@
+{
+  "name": "drex-gemini-cli",
+  "version": "0.1.0",
+  "description": "Gemini CLI extension that adds drex_decide, a tool the model calls to get calibrated decisions from Drex.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20.3" },
+  "repository": { "type": "git", "url": "git+https://github.com/nace-ai/drex-gemini-cli.git" },
+  "scripts": { "test": "node --test" }
+}

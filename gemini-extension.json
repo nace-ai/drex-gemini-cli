@@ -1,0 +1,26 @@
+{
+  "name": "drex",
+  "version": "0.1.0",
+  "description": "drex_decide: calibrated yes/no, choice and score decisions from Drex, Nace's decision model.",
+  "mcpServers": {
+    "drex": {
+      "command": "node",
+      "args": [
+        "${extensionPath}${/}server.mjs"
+      ],
+      "cwd": "${extensionPath}",
+      "env": {
+        "DREX_API_KEY": "$DREX_API_KEY"
+      }
+    }
+  },
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "Drex API key",
+      "description": "Your Nace API key. Create one at https://console.nace.ai/dashboard under API Keys.",
+      "envVar": "DREX_API_KEY",
+      "sensitive": true
+    }
+  ]
+}

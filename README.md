@@ -1,0 +1,88 @@
+# Drex for Gemini CLI
+
+A [Gemini CLI](https://github.com/google-gemini/gemini-cli) extension that adds `drex_decide`, a tool the model calls
+to get calibrated decisions from Drex: a yes/no probability, a pick from options, or a score on a scale.
+
+[Drex](https://nace.ai) is Nace's decision model. It is a top-3 decision model in the world right now ([Artificial Analysis](https://x.com/ArtificialAnlys/status/2132500597731676480)).
+
+## Install
+
+```bash
+gemini extensions install https://github.com/nace-ai/drex-gemini-cli
+```
+
+Gemini CLI asks for your Drex API key during the install and keeps it in the system keychain. Get a key by signing in at https://console.nace.ai/dashboard and creating one under **API Keys**. New accounts get $5 of credit.
+Restart Gemini CLI, then check that `drex` is connected:
+
+```bash
+gemini mcp list
+```
+
+To set or change the key later, run `gemini extensions config drex DREX_API_KEY`. If you install with
+`--skip-settings`, export `DREX_API_KEY` in the shell that starts Gemini CLI instead.
+
+Then ask for a judgement call, for example: *"Use drex_decide: is this stack trace a regression or a flaky test?"*
+The extension's `GEMINI.md` tells the model when the tool helps.
+
+## The tool
+
+`drex_decide` takes a `state` (the situation, sent in full) and one or more `questions`, keyed by ids you choose:
+
+| Type | Question | Answer |
+|---|---|---|
+| `noul` | `{"type":"noul","instructions":"Is this urgent?"}` | the probability of yes |
+| `choice` | `{"type":"choice","instructions":"Which team?","criteria":{"billing":"...","tech":"..."}}` | the option, with per-option probabilities |
+| `score` | `{"type":"score","instructions":"How severe?","criteria":["low","medium","high"]}` | a score on the scale, lowest level first |
+
+The result is a one-line summary, then Drex's full response as JSON:
+
+```
+is_urgent: noul 0.989 | route: choice billing (0.980) | severity: score 2.22 (high)
+{"model":"drex-max-v2","answers":{...},"usage":{...},"request_id":"req_..."}
+```
+
+Errors (a bad input, a missing or rejected key, rate limits after two retries) come back as an error result, so the
+agent keeps going. The shared contract is [`SPEC.md`](https://github.com/nace-ai/drex-agent-tools/blob/main/SPEC.md)
+in `nace-ai/drex-agent-tools`; `test/` replays its fixtures.
+
+## Configuration
+
+| Variable | Default | |
+|---|---|---|
+| `DREX_API_KEY` | (required) | your Nace API key |
+| `DREX_MODEL` | `drex-latest` | the model when the call names none |
+| `DREX_BASE_URL` | `https://console.nace.ai` | the API host |
+
+
+Gemini CLI passes only `DREX_API_KEY` (through the setting, or the exported variable) and non-secret variables
+such as `DREX_MODEL` to the extension.
+
+## What it sends
+
+Each call is one `POST https://console.nace.ai/v1/systemone` with your key, the `state` and the `questions`, and
+nothing else from your session. It names itself with `X-Nace-Client: drex-gemini-cli/<version>`, so its usage shows up as
+its own channel.
+
+## Limits
+
+- Requires Node.js 20.3 or later (Gemini CLI already needs Node 20).
+- The model decides when to call `drex_decide`; nothing calls it automatically.
+
+## Development
+
+```bash
+npm test                                  # no dependencies to install
+gemini extensions link .                  # use this checkout in Gemini CLI
+```
+
+## Support
+
+For questions or support, reach out in the Nace Discord: https://discord.com/invite/nace-ai
+
+X: https://x.com/NaceAI
+
+LinkedIn: https://www.linkedin.com/company/nace-ai/
+
+## License
+
+Apache-2.0
