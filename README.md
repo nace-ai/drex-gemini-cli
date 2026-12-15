@@ -73,6 +73,9 @@ as its own channel, and passes on the name your MCP host gives itself as `X-Nace
 
 ## Limits
 
+- On a personal Google account Gemini CLI now hands over to Antigravity CLI. There, install
+  [drex-antigravity](https://github.com/nace-ai/drex-antigravity) instead: `agy plugin import gemini` converts this
+  extension, but the converted copy never receives your key.
 - Requires Node.js 20.3 or later (Gemini CLI already needs Node 20).
 - The model decides when to call `drex_decide`; nothing calls it automatically.
 
