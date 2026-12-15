@@ -1,6 +1,6 @@
 {
   "name": "drex",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "drex_decide: calibrated yes/no, choice and score decisions from Drex, Nace's decision model.",
   "mcpServers": {
     "drex": {

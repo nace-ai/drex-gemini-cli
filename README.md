@@ -67,8 +67,9 @@ such as `DREX_MODEL` to the extension.
 ## What it sends
 
 Each call is one `POST https://console.nace.ai/v1/systemone` with your key, the `state` and the `questions`, and
-nothing else from your session. It names itself with `X-Nace-Client: drex-gemini-cli/<version>`, so its usage shows up as
-its own channel.
+nothing else from your session. It names itself with `X-Nace-Client: drex-gemini-cli/<version>`, so its usage shows up
+as its own channel, and passes on the name your MCP host gives itself as `X-Nace-Agent` (Gemini CLI sends
+`gemini-cli-mcp-client`), so Drex can tell which agent made the call.
 
 ## Limits
 

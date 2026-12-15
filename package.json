@@ -1,6 +1,6 @@
 {
   "name": "drex-gemini-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Gemini CLI extension that adds drex_decide, a tool the model calls to get calibrated decisions from Drex.",
   "type": "module",
   "private": true,
